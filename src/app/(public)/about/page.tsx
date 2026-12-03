@@ -11,7 +11,7 @@ export const metadata: Metadata = pageMetadata({
   path: '/about/',
 });
 
-type Member = { name: string; role: string; img: string };
+type Member = { name: string; role: string; img: string; imagePosition?: string };
 
 const LEADERSHIP: Member[] = [
   { name: 'Valary Ominde', role: 'Executive Director', img: IMG.portrait },
@@ -19,7 +19,7 @@ const LEADERSHIP: Member[] = [
 ];
 
 const INSTRUCTORS: Member[] = [
-  { name: 'Caren Cherotich', role: 'Fashion & Design Trainer', img: IMG.carenCherotich },
+  { name: 'Caren Cherotich', role: 'Fashion & Design Trainer', img: IMG.carenCherotich, imagePosition: 'center top' },
   { name: 'Antony Karani', role: 'ICT Trainer', img: IMG.antonyKarani },
 ];
 
@@ -57,7 +57,7 @@ function People({ items }: { items: Member[] }) {
       {items.map((m) => (
         <article key={m.name + m.role} className="group bv-reveal flex flex-col">
           <div className="relative aspect-[4/5] bv-border overflow-hidden mb-4">
-            <Image src={imageSrc(m.img, 500)} alt={`Portrait of ${m.name}`} fill sizes="(max-width:1024px) 50vw, 280px" className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700" />
+            <Image src={imageSrc(m.img, 500)} alt={`Portrait of ${m.name}`} fill sizes="(max-width:1024px) 50vw, 280px" className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700" style={{ objectPosition: m.imagePosition }} />
           </div>
           <h3 className="font-display font-bold text-headline-sm text-[#120d0b]">{m.name}</h3>
           <p className="font-display text-label-md text-[#9a1e14] uppercase tracking-wider mt-1 mb-2">{m.role}</p>
