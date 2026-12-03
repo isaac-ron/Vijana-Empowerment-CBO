@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import DonationForm from '@/components/forms/DonationForm';
-import { IMG, uns } from '@/lib/images';
+import { IMG, imageSrc } from '@/lib/images';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -48,7 +48,7 @@ export default function GetInvolvedPage() {
             </div>
           </div>
           <div className="bv-reveal relative aspect-[4/3] bv-border-3 bv-shadow-red overflow-hidden">
-            <Image src={uns(IMG.collab, 1000)} alt="Diverse youth collaborating in a workshop space" fill sizes="(max-width:1024px) 100vw, 560px" className="object-cover" priority />
+            <Image src={imageSrc(IMG.vocationalGroup, 1000)} alt="Trainees gathered in their vocational workshop" fill sizes="(max-width:1024px) 100vw, 560px" className="object-cover" priority />
           </div>
         </div>
       </section>

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
-import { IMG, uns } from '@/lib/images';
+import { IMG, imageSrc } from '@/lib/images';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -18,8 +18,8 @@ const TRACKS = [
     tag: 'Fashion & Textiles',
     title: 'Vijana Fashion Forge',
     body: 'Master tailoring, garment making, and pattern making with a focus on sustainable fashion, illustration, branding, and entrepreneurship, plus internships with local designers and fashion houses.',
-    img: IMG.sewing,
-    alt: 'A young woman sewing a garment in a workshop',
+    img: IMG.fashionTrainee,
+    alt: 'A trainee practising garment construction at a sewing machine',
     points: [
       'Tailoring, garment making & textile knowledge',
       'Fashion illustration, branding & entrepreneurship',
@@ -32,8 +32,8 @@ const TRACKS = [
     tag: 'ICT',
     title: 'Vijana Digital Hub',
     body: 'From digital literacy and MS Office to data entry, graphic design, web development, and digital marketing, equipping youth for local employment and the global gig economy.',
-    img: IMG.duoTech,
-    alt: 'Two young people working at a computer',
+    img: IMG.computerTraining,
+    alt: 'A trainee practising computer skills at a desktop',
     points: [
       'Computer literacy, data entry & MS Office',
       'Web development & graphic design',
@@ -103,7 +103,7 @@ export default function ProgramsPage() {
             </div>
           </div>
           <div className="bv-reveal relative aspect-[4/5] bv-border-3 bv-shadow-red overflow-hidden">
-            <Image src={uns(IMG.portrait, 900)} alt="A young Kenyan woman in vibrant print" fill sizes="(max-width:1024px) 100vw, 500px" className="object-cover object-[60%_20%]" priority />
+            <Image src={imageSrc(IMG.futureMakersGroup, 900)} alt="Youth taking part in a vocational training session" fill sizes="(max-width:1024px) 100vw, 500px" className="object-cover object-[60%_20%]" priority />
           </div>
         </div>
       </section>
@@ -113,7 +113,7 @@ export default function ProgramsPage() {
         {TRACKS.map((t, i) => (
           <div key={t.href} className={'grid md:grid-cols-2 gap-10 md:gap-16 items-center ' + (i % 2 ? 'md:[direction:rtl]' : '')}>
             <div className="bv-reveal relative aspect-[4/3] bv-border-3 overflow-hidden [direction:ltr]" style={{ boxShadow: i % 2 ? '-12px 12px 0 0 #9a1e14' : '12px 12px 0 0 #9a1e14' }}>
-              <Image src={uns(t.img, 1000)} alt={t.alt} fill sizes="(max-width:768px) 100vw, 620px" className="object-cover" />
+              <Image src={imageSrc(t.img, 1000)} alt={t.alt} fill sizes="(max-width:768px) 100vw, 620px" className="object-cover" />
               <span className="absolute top-0 left-0 bg-[#120d0b] text-white font-display font-extrabold text-lg px-3.5 py-2 leading-none">{t.idx}</span>
             </div>
             <div className="bv-reveal [direction:ltr]">

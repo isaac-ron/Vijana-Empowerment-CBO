@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
-import { IMG, uns } from '@/lib/images';
+import { IMG, imageSrc } from '@/lib/images';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -21,12 +21,12 @@ const STORIES = [
   {
     name: 'Sarah', title: "Sarah's stitch of success", tag: 'Fashion Entrepreneur',
     quote: 'Vijana Empowerment didn’t just give me a sewing machine; they gave me a business mind. Today I employ three other youth from my village.',
-    img: IMG.sewing, alt: 'A young fashion entrepreneur at her sewing machine',
+    img: IMG.sewingStock, alt: 'A young fashion entrepreneur at her sewing machine',
   },
   {
     name: 'John', title: "John's digital leap", tag: 'Digital Specialist',
     quote: 'Transitioning from local farming to data analysis seemed impossible until I joined the program. I now work remotely for global clients.',
-    img: IMG.coding, alt: 'A young digital specialist working at a computer',
+    img: IMG.computerTraining, alt: 'A trainee practising computer skills at a desktop',
   },
 ];
 
@@ -41,7 +41,7 @@ export default function ImpactPage() {
     <main>
       {/* Hero */}
       <section className="relative overflow-hidden bg-[#120d0b] text-white border-b-2 border-black">
-        <Image src={uns(IMG.duoTech, 1700)} alt="Graduates working confidently at a computer" fill priority sizes="100vw" className="object-cover object-center opacity-30" />
+        <Image src={imageSrc(IMG.vocationalGroup, 1700)} alt="Trainees gathered in a vocational workshop" fill priority sizes="100vw" className="object-cover object-center opacity-30" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#120d0b] via-[#120d0b]/85 to-[#120d0b]/30" />
         <div className="bv-wrap relative py-24 md:py-36">
           <span className="bv-kicker bv-kicker-light bv-fade">Faces of change</span>
@@ -97,7 +97,7 @@ export default function ImpactPage() {
             {STORIES.map((s, i) => (
               <article key={s.name} className={'bv-reveal flex flex-col ' + (i % 2 ? 'md:mt-16' : '')}>
                 <div className="relative aspect-[4/3] bv-border-3 overflow-hidden" style={{ boxShadow: '12px 12px 0 0 #9a1e14' }}>
-                  <Image src={uns(s.img, 900)} alt={s.alt} fill sizes="(max-width:768px) 100vw, 560px" className="object-cover" />
+                  <Image src={imageSrc(s.img, 900)} alt={s.alt} fill sizes="(max-width:768px) 100vw, 560px" className="object-cover" />
                 </div>
                 <span className="inline-block w-fit bg-[#fa7f2a] text-[#120d0b] font-display font-bold text-label-sm uppercase tracking-wider px-3 py-1.5 mt-7">{s.tag}</span>
                 <h3 className="font-display font-extrabold text-headline-md mt-4 text-[#120d0b]">{s.title}</h3>
@@ -134,7 +134,7 @@ export default function ImpactPage() {
           </div>
         </div>
         <div className="bv-reveal relative aspect-[4/3] bv-border-3 overflow-hidden" style={{ boxShadow: '-12px 12px 0 0 #9a1e14' }}>
-          <Image src={uns(IMG.groupLaptop, 1000)} alt="Trainees gathered around laptops at a hub" fill sizes="(max-width:768px) 100vw, 560px" className="object-cover" />
+          <Image src={imageSrc(IMG.communityGroup, 1000)} alt="Community members gathered at a Vijana Empowerment meeting" fill sizes="(max-width:768px) 100vw, 560px" className="object-cover" />
           <div className="absolute bottom-0 left-0 right-0 bg-[#120d0b]/90 text-white p-5 flex justify-between items-center">
             <div>
               <p className="font-display text-label-sm uppercase tracking-widest text-[#fa7f2a]">Total outreach</p>
@@ -149,7 +149,7 @@ export default function ImpactPage() {
       <section className="bg-[#120d0b] text-[#fdf3e8] border-y-2 border-black">
         <div className="bv-wrap py-16 md:py-28 grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <div className="bv-reveal relative aspect-[4/5] bv-border-3 overflow-hidden order-2 lg:order-1" style={{ boxShadow: '12px 12px 0 0 #9a1e14' }}>
-            <Image src={uns(IMG.handsStack, 900)} alt="Alumni joining hands during a leadership workshop" fill sizes="(max-width:1024px) 100vw, 520px" className="object-cover" />
+            <Image src={imageSrc(IMG.fashionGarment, 900)} alt="A fashion trainee displaying a garment made in the workshop" fill sizes="(max-width:1024px) 100vw, 520px" className="object-cover" />
           </div>
           <div className="bv-reveal order-1 lg:order-2">
             <span className="bv-kicker bv-kicker-light">Beyond graduation</span>

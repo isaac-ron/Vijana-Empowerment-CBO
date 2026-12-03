@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
-import { IMG, uns } from '@/lib/images';
+import { IMG, imageSrc } from '@/lib/images';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -16,7 +16,7 @@ type Member = { name: string; role: string; bio: string; img: string };
 // NOTE: names + bios are placeholders for client preview; swap for real
 // leadership details once finalized.
 const LEADERSHIP: Member[] = [
-  { name: 'Valary Ominde', role: 'Executive Director', bio: 'Founding director', img: IMG.manPro },
+  { name: 'Valary Ominde', role: 'Executive Director', bio: 'Founding director', img: IMG.portrait },
   { name: 'Jane Smith', role: 'Programs Coordinator', bio: 'Designs curriculum and tracks learner outcomes across all four vocational tracks.', img: IMG.womanPro },
   { name: 'John Smith', role: 'Community Liaison', bio: 'Connects the initiative with chiefs, faith leaders, and local government partners across Sotik.', img: IMG.instr3 },
   { name: 'Jane Doe', role: 'Finance & Operations', bio: 'Stewards day-to-day finances, donor reporting, and compliance with the Department of Social Services.', img: IMG.womanLaptop },
@@ -59,7 +59,7 @@ function People({ items }: { items: Member[] }) {
       {items.map((m) => (
         <article key={m.name + m.role} className="group bv-reveal flex flex-col">
           <div className="relative aspect-[4/5] bv-border overflow-hidden mb-4">
-            <Image src={uns(m.img, 500)} alt={`Portrait of ${m.name}`} fill sizes="(max-width:1024px) 50vw, 280px" className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700" />
+            <Image src={imageSrc(m.img, 500)} alt={`Portrait of ${m.name}`} fill sizes="(max-width:1024px) 50vw, 280px" className="object-cover grayscale group-hover:grayscale-0 transition-all duration-700" />
           </div>
           <h3 className="font-display font-bold text-headline-sm text-[#120d0b]">{m.name}</h3>
           <p className="font-display text-label-md text-[#9a1e14] uppercase tracking-wider mt-1 mb-2">{m.role}</p>
@@ -94,7 +94,7 @@ export default function AboutPage() {
           </div>
           <div className="bv-reveal relative">
             <div className="relative aspect-[4/3] bv-border-3 bv-shadow-red overflow-hidden">
-              <Image src={uns(IMG.groupLaptop, 1000)} alt="Young people collaborating in a workshop" fill sizes="(max-width:768px) 100vw, 560px" className="object-cover" priority />
+              <Image src={imageSrc(IMG.communityGroup, 1000)} alt="Vijana Empowerment members gathered at a community meeting" fill sizes="(max-width:768px) 100vw, 560px" className="object-cover" priority />
             </div>
             <div className="absolute -bottom-5 -left-5 bg-[#fa7f2a] text-[#120d0b] p-5 max-w-[230px] bv-border">
               <p className="font-display font-extrabold text-3xl leading-none">65%</p>
@@ -118,7 +118,7 @@ export default function AboutPage() {
         </div>
         <div className="grid md:grid-cols-2 gap-10 md:gap-14 items-center">
           <div className="bv-reveal relative aspect-[4/3] bv-border-3 overflow-hidden" style={{ boxShadow: '12px 12px 0 0 #9a1e14' }}>
-            <Image src={uns(IMG.handsStack, 1000)} alt="Many hands stacked together in a circle" fill sizes="(max-width:768px) 100vw, 560px" className="object-cover" />
+            <Image src={imageSrc(IMG.futureMakersGroup, 1000)} alt="A group of Future Makers trainees" fill sizes="(max-width:768px) 100vw, 560px" className="object-cover" />
           </div>
           <div className="bv-reveal space-y-8">
             {[
@@ -214,7 +214,7 @@ export default function AboutPage() {
         <div className="bv-wrap py-16 md:py-28 grid lg:grid-cols-[0.4fr_0.6fr] gap-12 lg:gap-20 items-start">
           <div className="bv-reveal">
             <div className="relative aspect-[4/5] bv-border-3 overflow-hidden" style={{ boxShadow: '12px 12px 0 0 #9a1e14' }}>
-              <Image src={uns(LEADERSHIP[0].img, 600)} alt={`Portrait of ${LEADERSHIP[0].name}`} fill sizes="(max-width:1024px) 100vw, 400px" className="object-cover" />
+              <Image src={imageSrc(LEADERSHIP[0].img, 600)} alt={`Portrait of ${LEADERSHIP[0].name}`} fill sizes="(max-width:1024px) 100vw, 400px" className="object-cover" />
             </div>
             <p className="font-display text-label-md uppercase tracking-widest text-[#fa7f2a] mt-5">Executive Director</p>
             <h3 className="font-display font-bold text-headline-sm text-white">{LEADERSHIP[0].name}</h3>

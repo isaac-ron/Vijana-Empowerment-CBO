@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { uns } from '@/lib/images';
+import { imageSrc } from '@/lib/images';
 
 export type Module = { icon: string; title: string; body: string };
 export type Stat = { val: string; label: string };
@@ -40,7 +40,7 @@ export default function ProgramDetail(p: ProgramDetailProps) {
             </div>
           </div>
           <div className="bv-reveal relative aspect-[4/5] bv-border-3 bv-shadow-red overflow-hidden">
-            <Image src={uns(p.heroImg, 900)} alt={p.heroAlt} fill priority sizes="(max-width:1024px) 100vw, 500px" className="object-cover" />
+            <Image src={imageSrc(p.heroImg, 900)} alt={p.heroAlt} fill priority sizes="(max-width:1024px) 100vw, 500px" className="object-cover" />
             <span className="absolute top-0 left-0 bg-[#120d0b] text-white font-display font-bold text-label-sm uppercase tracking-wider px-3.5 py-2">{p.tag}</span>
           </div>
         </div>
@@ -99,7 +99,7 @@ export default function ProgramDetail(p: ProgramDetailProps) {
           ))}
         </div>
         <div className="bv-reveal relative aspect-[4/5] bv-border-3 overflow-hidden" style={{ boxShadow: '-12px 12px 0 0 #9a1e14' }}>
-          <Image src={uns(p.galleryImg, 900)} alt={p.galleryAlt} fill sizes="(max-width:768px) 100vw, 520px" className="object-cover" />
+          <Image src={imageSrc(p.galleryImg, 900)} alt={p.galleryAlt} fill sizes="(max-width:768px) 100vw, 520px" className="object-cover" />
         </div>
       </section>
     </>

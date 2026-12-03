@@ -9,7 +9,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     'MS Office, digital literacy, data entry, graphic design, web development, and digital marketing, opening up local employment and the global gig economy.',
   path: '/programs/computer-training/',
-  image: ogImg(IMG.coding),
+  image: ogImg(IMG.computerTraining),
 });
 
 export default function DigitalHubPage() {
@@ -19,8 +19,8 @@ export default function DigitalHubPage() {
         tag="ICT"
         title="Vijana Digital Hub"
         lede="The skills behind remote work and online income, taught on equipment many trainees have never owned. From first login to first paid client, the Digital Hub opens the door to the global gig economy."
-        heroImg={IMG.duoTech}
-        heroAlt="Two young people working together at a computer"
+        heroImg={IMG.computerTraining}
+        heroAlt="A trainee practising computer skills at a desktop"
         modulesIntro="Skills the gig economy pays for."
         modules={[
           { icon: 'desktop_windows', title: 'Digital literacy', body: 'Computer basics, MS Office, email, and data entry that employers expect on day one.' },
@@ -34,8 +34,8 @@ export default function DigitalHubPage() {
           { val: '20–30', label: 'Cohort size' },
           { val: 'Lab', label: 'Hands-on equipped lab' },
         ]}
-        galleryImg={IMG.coding}
-        galleryAlt="A trainee writing code on a laptop"
+        galleryImg={IMG.computerTraining}
+        galleryAlt="A trainee practising computer skills at a desktop"
         pathways={[
           { icon: 'work_history', title: 'Client-ready portfolio', body: 'Every graduate leaves with live projects and a profile ready for freelance platforms.' },
           { icon: 'rocket_launch', title: 'Gig economy onramp', body: 'Coaching on bidding, pricing, and managing remote clients from Sotik.' },

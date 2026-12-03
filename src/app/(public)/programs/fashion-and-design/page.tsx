@@ -19,8 +19,8 @@ export default function FashionForgePage() {
         tag="Fashion & Textiles"
         title="Vijana Fashion Forge"
         lede="A hands-on program that turns creative energy into a thriving fashion career. From the first stitch to the final brand identity, we equip the next generation of Kenyan designers with practical, market-ready skills."
-        heroImg={IMG.sewing}
-        heroAlt="A young woman sewing a garment in a workshop"
+        heroImg={IMG.fashionMentoring}
+        heroAlt="An instructor guiding a trainee at a sewing machine"
         modulesIntro="Master the art of the forge."
         modules={[
           { icon: 'architecture', title: 'Pattern making', body: '2D drafting and 3D draping, turning measurements into wearable art.' },
@@ -34,8 +34,8 @@ export default function FashionForgePage() {
           { val: '12mo', label: 'Program duration' },
           { val: '3mo', label: 'Guaranteed internship' },
         ]}
-        galleryImg={IMG.portrait}
-        galleryAlt="A confident young designer in vibrant print"
+        galleryImg={IMG.fashionGarment}
+        galleryAlt="A trainee showing a finished blue garment"
         pathways={[
           { icon: 'work_history', title: 'Guaranteed internships', body: 'Placement with partner studios so students learn the realities of the industry first-hand.' },
           { icon: 'rocket_launch', title: 'Incubation hub', body: 'Post-graduation studio space, machinery access, and business mentorship for new label founders.' },

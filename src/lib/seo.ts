@@ -6,6 +6,7 @@
  * and card type consistent across every route.
  */
 import type { Metadata } from 'next';
+import { IMG } from '@/lib/images';
 
 export const SITE = {
   name: 'Vijana Empowerment Initiative',
@@ -16,13 +17,13 @@ export const SITE = {
   email: 'hello@vijanaempowerment.org',
 } as const;
 
-/** Build a 1200×630 social-share image URL from an Unsplash photo id. */
+/** Build a social-share image URL from a local path or Unsplash photo id. */
 export function ogImg(id: string): string {
+  if (id.startsWith('/')) return `${SITE.url}${id}`;
   return `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1200&h=630&q=80`;
 }
 
-// Default share image: the hero portrait (IMG.portrait).
-export const DEFAULT_OG_IMAGE = ogImg('1531123897727-8f129e1688ce');
+export const DEFAULT_OG_IMAGE = ogImg(IMG.portrait);
 
 type PageMetaInput = {
   /** Short page title; the brand suffix is added by the root title template. */

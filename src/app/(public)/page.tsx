@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { IMG, uns } from '@/lib/images';
+import { IMG, imageSrc } from '@/lib/images';
 
 const PROGRAMS = [
   {
@@ -42,7 +42,7 @@ const PROGRAMS = [
     tag: 'ICT',
     title: 'Digital Hub',
     body: 'Computer literacy, web development, and digital marketing for online income.',
-    img: IMG.duoTech,
+    img: IMG.computerTraining,
     alt: 'Two young people working at a computer',
     accent: '#fa7f2a',
     accentL: '#fa7f2a',
@@ -79,8 +79,8 @@ export default function HomePage() {
             </h1>
             <div className="absolute left-1/2 top-[56%] -translate-x-1/2 -translate-y-1/2 z-[2] w-[clamp(150px,27vw,360px)] aspect-[3/4] bv-border-3 bv-shadow-red overflow-hidden">
               <Image
-                src={uns(IMG.portrait, 900)}
-                alt="A young Kenyan woman in vibrant print, looking ahead with confidence"
+                src={imageSrc(IMG.vocationalGroup, 900)}
+                alt="Trainees gathered in their vocational workshop"
                 fill
                 priority
                 sizes="(max-width: 768px) 60vw, 360px"
@@ -154,7 +154,7 @@ export default function HomePage() {
         <div className="bv-grid">
           {PROGRAMS.map((p) => (
             <Link key={p.href} href={p.href} className="bv-prog group bv-reveal text-white min-h-[360px] flex flex-col justify-end p-8">
-              <Image src={uns(p.img, 900)} alt={p.alt} fill sizes="(max-width: 768px) 100vw, 640px" className="object-cover -z-20" />
+              <Image src={imageSrc(p.img, 900)} alt={p.alt} fill sizes="(max-width: 768px) 100vw, 640px" className="object-cover -z-20" />
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-[#120d0b]/95 via-[#120d0b]/45 to-[#120d0b]/10" />
               <span className="absolute top-0 left-0 font-display font-extrabold text-white px-3 py-2 leading-none" style={{ background: p.accent }}>
                 {p.idx}
@@ -265,7 +265,7 @@ export default function HomePage() {
             <span className="absolute top-0 left-0 z-10 bg-[#fa7f2a] text-[#120d0b] font-display font-bold text-[0.72rem] tracking-[0.06em] uppercase px-3.5 py-2">
               Latest post
             </span>
-            <Image src={uns(IMG.duoTech, 1200)} alt="Two young people working together at a computer" fill sizes="(max-width:768px) 100vw, 800px" className="object-cover" />
+            <Image src={imageSrc(IMG.computerTraining, 1200)} alt="A trainee practising computer skills at a desktop" fill sizes="(max-width:768px) 100vw, 800px" className="object-cover" />
           </div>
           <h3 className="font-display font-extrabold text-[clamp(1.8rem,3.4vw,2.7rem)] leading-none tracking-[-0.03em] mt-6 max-w-[18ch] text-[#120d0b]">
             From the back of a classroom to running her own data desk
