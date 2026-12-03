@@ -11,22 +11,20 @@ export const metadata: Metadata = pageMetadata({
   path: '/about/',
 });
 
-type Member = { name: string; role: string; bio: string; img: string };
+type Member = { name: string; role: string; img: string };
 
-// NOTE: names + bios are placeholders for client preview; swap for real
-// leadership details once finalized.
 const LEADERSHIP: Member[] = [
-  { name: 'Valary Ominde', role: 'Executive Director', bio: 'Founding director', img: IMG.portrait },
-  { name: 'Jane Smith', role: 'Programs Coordinator', bio: 'Designs curriculum and tracks learner outcomes across all four vocational tracks.', img: IMG.womanPro },
-  { name: 'John Smith', role: 'Community Liaison', bio: 'Connects the initiative with chiefs, faith leaders, and local government partners across Sotik.', img: IMG.instr3 },
-  { name: 'Jane Doe', role: 'Finance & Operations', bio: 'Stewards day-to-day finances, donor reporting, and compliance with the Department of Social Services.', img: IMG.womanLaptop },
+  { name: 'Valary Ominde', role: 'Executive Director', img: IMG.portrait },
+  { name: 'Pheny Adler', role: 'Manager and Administrator', img: IMG.phenyAdler },
 ];
 
 const INSTRUCTORS: Member[] = [
-  { name: 'Mary Kemboi', role: 'Lead Instructor — Fashion Forge', bio: 'Tailor and pattern-maker with 12 years running her own workshop in Sotik town.', img: IMG.instr1 },
-  { name: 'Linet Cherono', role: 'Lead Instructor — Glow with Vijana', bio: 'Salon owner and certified beauty therapist focused on locally-sourced product mastery.', img: IMG.instr2 },
-  { name: 'Peter Mutai', role: 'Lead Instructor — Vijana Wheels', bio: 'NTSA-certified driving instructor and mechanic, formerly with a regional logistics fleet.', img: IMG.instr4 },
-  { name: 'Brian Korir', role: 'Lead Instructor — Digital Hub', bio: 'Freelance web developer and digital-marketing trainer, building youth into remote workers.', img: IMG.manPro },
+  { name: 'Caren Cherotich', role: 'Fashion & Design Trainer', img: IMG.carenCherotich },
+  { name: 'Antony Karani', role: 'ICT Trainer', img: IMG.antonyKarani },
+];
+
+const OFFICE_TEAM: Member[] = [
+  { name: "Hilda Nyang'au", role: 'Office Assistant', img: IMG.hildaNyangau },
 ];
 
 const ED_STATEMENTS = [
@@ -55,7 +53,7 @@ const ACCOUNT = [
 
 function People({ items }: { items: Member[] }) {
   return (
-    <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+    <div className="grid grid-cols-2 gap-x-6 gap-y-10">
       {items.map((m) => (
         <article key={m.name + m.role} className="group bv-reveal flex flex-col">
           <div className="relative aspect-[4/5] bv-border overflow-hidden mb-4">
@@ -63,7 +61,6 @@ function People({ items }: { items: Member[] }) {
           </div>
           <h3 className="font-display font-bold text-headline-sm text-[#120d0b]">{m.name}</h3>
           <p className="font-display text-label-md text-[#9a1e14] uppercase tracking-wider mt-1 mb-2">{m.role}</p>
-          <p className="text-on-surface-variant text-body-md leading-relaxed">{m.bio}</p>
         </article>
       ))}
     </div>
@@ -248,16 +245,14 @@ export default function AboutPage() {
           <Link href="/get-involved" className="bv-btn bv-btn-out whitespace-nowrap">Join the team</Link>
         </div>
 
-        <p className="font-display text-label-md uppercase tracking-widest text-on-surface-variant mb-8">Leadership</p>
+        <p className="font-display text-label-md uppercase tracking-widest text-on-surface-variant mb-8">Core leadership</p>
         <People items={LEADERSHIP} />
 
-        <p className="font-display text-label-md uppercase tracking-widest text-on-surface-variant mt-16 mb-8 pt-12 border-t-2 border-black">Lead instructors</p>
+        <p className="font-display text-label-md uppercase tracking-widest text-on-surface-variant mt-16 mb-8 pt-12 border-t-2 border-black">Training team</p>
         <People items={INSTRUCTORS} />
 
-        <p className="mt-14 text-center text-on-surface-variant">
-          Plus a growing circle of volunteer mentors, alumni, and community partners.{' '}
-          <Link href="/get-involved" className="text-[#9a1e14] font-semibold hover:underline">Get in touch</Link> if you&rsquo;d like to lend your skills.
-        </p>
+        <p className="font-display text-label-md uppercase tracking-widest text-on-surface-variant mt-16 mb-8 pt-12 border-t-2 border-black">Office team</p>
+        <People items={OFFICE_TEAM} />
       </section>
     </main>
   );

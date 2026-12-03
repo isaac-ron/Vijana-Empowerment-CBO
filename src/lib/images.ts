@@ -30,4 +30,8 @@ export const IMG = {
   handshake: '1521791136064-7986c2920216', // handshake (partnership)
   meeting: '1517245386807-bb43f82c33c4', // planning at a table
   futureMakersGroup: '/images/future-makers-group.jpg',
+  carenCherotich: '/images/caren-cherotich.jpg',
+  phenyAdler: '/images/pheny-adler.jpg',
+  antonyKarani: '/images/antony-karani.jpg',
+  hildaNyangau: '/images/hilda-nyangau.jpg',
 } as const;
