@@ -7,7 +7,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'About Us',
   description:
-    'A community-based organization in Sotik Sub-County, Bomet County, serving teenage mothers, orphans, persons with disabilities, and youth seeking self-employment.',
+    'A community-based organization in Chepilat, Sotik Sub-County, Bomet County, serving teenage mothers, orphans, persons with disabilities, and youth seeking self-employment.',
   path: '/about/',
 });
 
@@ -16,7 +16,7 @@ type Member = { name: string; role: string; bio: string; img: string };
 // NOTE: names + bios are placeholders for client preview; swap for real
 // leadership details once finalized.
 const LEADERSHIP: Member[] = [
-  { name: 'John Doe', role: 'Executive Director', bio: 'Founding director with 15+ years guiding community development and TVET initiatives across Bomet County.', img: IMG.manPro },
+  { name: 'Valary Ominde', role: 'Executive Director', bio: 'Founding director', img: IMG.manPro },
   { name: 'Jane Smith', role: 'Programs Coordinator', bio: 'Designs curriculum and tracks learner outcomes across all four vocational tracks.', img: IMG.womanPro },
   { name: 'John Smith', role: 'Community Liaison', bio: 'Connects the initiative with chiefs, faith leaders, and local government partners across Sotik.', img: IMG.instr3 },
   { name: 'Jane Doe', role: 'Finance & Operations', bio: 'Stewards day-to-day finances, donor reporting, and compliance with the Department of Social Services.', img: IMG.womanLaptop },

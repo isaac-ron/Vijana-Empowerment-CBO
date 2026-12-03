@@ -76,15 +76,15 @@ export default function Footer() {
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
                 <span className="material-symbols-outlined text-[#fa7f2a] text-[20px]">location_on</span>
-                <span className="text-[#fdf3e8]/80">Sotik Town Center, Bomet County, Kenya</span>
+                <span className="text-[#fdf3e8]/80">Chepilat, Bomet County, Kenya</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="material-symbols-outlined text-[#fa7f2a] text-[20px]">mail</span>
-                <span className="text-[#fdf3e8]/80">hello@vijanaempowerment.org</span>
+                <span className="text-[#fdf3e8]/80">info@vijanaempowerment.org</span>
               </li>
               <li className="flex items-start gap-3">
                 <span className="material-symbols-outlined text-[#fa7f2a] text-[20px]">phone</span>
-                <span className="text-[#fdf3e8]/80">+254 700 000 000</span>
+                <span className="text-[#fdf3e8]/80">+254 741 441 486</span>
               </li>
             </ul>
           </div>

@@ -137,7 +137,7 @@ export default function GetInvolvedPage() {
             </div>
             <div id="apply" className="space-y-6 scroll-mt-24">
               {[
-                { icon: 'mail', t: 'Email coordination', lines: ['hello@vijanaempowerment.org', 'partnerships@vijanaempowerment.org'] },
+                { icon: 'mail', t: 'Email coordination', lines: ['hello@vijanaempowerment.org', 'partnerships@vijanaempowerment.org', 'info@vijanaempowerment.org'] },
                 { icon: 'call', t: 'Direct line', lines: ['+254 700 000 000'] },
                 { icon: 'location_on', t: 'Visit our hub', lines: ['Sotik Town Center, Sotik Sub-County, Bomet County, Kenya.'] },
               ].map((c) => (

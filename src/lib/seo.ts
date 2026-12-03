@@ -78,14 +78,14 @@ export const organizationJsonLd = {
   image: DEFAULT_OG_IMAGE,
   description: SITE.description,
   email: SITE.email,
-  foundingLocation: 'Sotik Sub-County, Bomet County, Kenya',
+  foundingLocation: 'Chepilat, Bomet County, Kenya',
   areaServed: {
     '@type': 'AdministrativeArea',
     name: 'Bomet County, Kenya',
   },
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Sotik Town Center',
+    streetAddress: 'Chepilat',
     addressRegion: 'Bomet County',
     addressCountry: 'KE',
   },
