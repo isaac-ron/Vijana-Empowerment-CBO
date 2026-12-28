@@ -3,11 +3,11 @@ pages_build_output_dir = "out"
 compatibility_date = "2026-01-01"
 
 # Uncomment and set your real D1 database_id once created:
-#   npx wrangler d1 create vijana-db
-#   npm run cf:migrate:remote
+    #npx wrangler d1 create vijana-db
+    #npm run cf:migrate:remote
 #
-# [[d1_databases]]
-# binding = "DB"
-# database_name = "vijana-db"
-# database_id = "<paste-real-d1-uuid-here>"
-# migrations_dir = "migrations"
+ [[d1_databases]]
+ binding = "DB"
+ database_name = "vijana-db"
+ database_id = "a21ee4c7-0723-4f6e-92dd-f3674395fe04"
+ migrations_dir = "migrations"
