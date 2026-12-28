@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { IMG, imageSrc } from '@/lib/images';
+import { formatPostDate, getPublishedPosts } from '@/lib/sanity';
 
 const PROGRAMS = [
   {
@@ -60,7 +61,11 @@ const BACK = [
 const TICK1 = ['500+ trained', '80% placement goal', '4 trades', 'Chepilat · Bomet County', '50–100 per cohort', 'job creators, not job seekers'];
 const TICK2 = ['Fashion', 'Beauty', 'Mechanics', 'Digital', 'Mentorship', 'First job', 'Own business'];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const posts = await getPublishedPosts();
+  const featuredPost = posts.find((p) => p.featured) ?? posts[0];
+  const recentPosts = posts.slice(0, 4);
+
   return (
     <main>
       {/* ===== HERO ===== */}
@@ -231,6 +236,78 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* ===== STORIES (auto-shown once posts are published in Sanity CMS) ===== */}
+      {featuredPost && (
+        <section className="bv-wrap py-16 md:py-28 grid md:grid-cols-[0.7fr_1.3fr] gap-10 md:gap-16">
+          <div className="bv-reveal">
+            <span className="bv-kicker">Blog &amp; updates</span>
+            <h2 className="font-display font-extrabold text-[1.6rem] tracking-[-0.03em] mt-2 mb-1 text-[#120d0b]">
+              From the field
+            </h2>
+            <ul className="mt-6">
+              {recentPosts.map((n) => (
+                <li key={n.slug} className="py-4 border-t-2 border-black">
+                  <time className="font-display text-[0.72rem] font-bold tracking-[0.06em] uppercase text-on-surface-variant">
+                    {formatPostDate(n.publishedAt)} ·{' '}
+                    <span className="text-[#9a1e14]">{n.category}</span>
+                  </time>
+                  <Link
+                    href={`/updates/${n.slug}/`}
+                    className="block font-display font-semibold text-[1.05rem] mt-1.5 leading-[1.25] hover:text-[#9a1e14] transition-colors"
+                  >
+                    {n.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/updates/"
+              className="inline-flex items-center gap-1.5 mt-6 font-display font-bold text-[0.82rem] tracking-[0.04em] uppercase text-[#9a1e14] hover:gap-2.5 transition-all"
+            >
+              Read all updates <span aria-hidden>→</span>
+            </Link>
+          </div>
+          <article className="bv-reveal">
+            <Link
+              href={`/updates/${featuredPost.slug}/`}
+              className="relative aspect-video bv-border-3 bv-shadow-red overflow-hidden block"
+            >
+              <span className="absolute top-0 left-0 z-10 bg-[#fa7f2a] text-[#120d0b] font-display font-bold text-[0.72rem] tracking-[0.06em] uppercase px-3.5 py-2">
+                Latest post
+              </span>
+              <Image
+                src={imageSrc(featuredPost.mainImageUrl || IMG.computerTraining, 1200)}
+                alt={featuredPost.mainImageAlt || featuredPost.title}
+                fill
+                sizes="(max-width:768px) 100vw, 800px"
+                className="object-cover"
+              />
+            </Link>
+            <h3 className="font-display font-extrabold text-[clamp(1.8rem,3.4vw,2.7rem)] leading-none tracking-[-0.03em] mt-6 max-w-[18ch] text-[#120d0b]">
+              <Link
+                href={`/updates/${featuredPost.slug}/`}
+                className="hover:text-[#9a1e14] transition-colors"
+              >
+                {featuredPost.title}
+              </Link>
+            </h3>
+            <p className="mt-3.5 text-on-surface-variant">{featuredPost.excerpt}</p>
+            {featuredPost.tags && featuredPost.tags.length > 0 && (
+              <div className="flex gap-2 flex-wrap mt-4">
+                {featuredPost.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="font-display text-[0.72rem] font-bold tracking-[0.04em] uppercase border-[1.5px] border-black px-3 py-1.5 text-[#120d0b]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
+          </article>
+        </section>
+      )}
 
       {/* ===== CTA ===== */}
       <section className="relative overflow-hidden bg-[#9a1e14] text-white border-t-2 border-black">

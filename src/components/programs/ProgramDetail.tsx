@@ -16,6 +16,7 @@ export type ProgramDetailProps = {
   stats: Stat[];
   galleryImg: string;
   galleryAlt: string;
+  enrollmentOpen?: boolean;
   pathways: { icon: string; title: string; body: string }[];
 };
 
@@ -27,8 +28,10 @@ export default function ProgramDetail(p: ProgramDetailProps) {
         <div className="bv-wrap py-16 md:py-24 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
           <div className="bv-reveal">
             <span className="inline-flex items-center gap-2 bg-[#fa7f2a] text-[#120d0b] font-display font-bold text-label-sm uppercase tracking-wider px-3 py-1.5">
-              <span className="material-symbols-outlined text-[16px]">check_circle</span>
-              Enrollment open
+              <span className="material-symbols-outlined text-[16px]">
+                {p.enrollmentOpen === false ? 'schedule' : 'check_circle'}
+              </span>
+              {p.enrollmentOpen === false ? 'Next intake opening soon' : 'Enrollment open'}
             </span>
             <h1 className="font-display font-extrabold text-[clamp(2.6rem,6vw,4.8rem)] leading-[0.92] tracking-[-0.04em] mt-5 text-[#120d0b]">
               {p.title}

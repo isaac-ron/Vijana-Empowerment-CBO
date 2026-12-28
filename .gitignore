@@ -35,6 +35,9 @@ yarn-error.log*
 !.env.example
 .dev.vars
 .wrangler/
+studio/node_modules/
+studio/dist/
+studio/.sanity/
 
 # vercel
 .vercel
@@ -42,3 +45,4 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+DIRECTOR_PAYSTACK_GUIDE.md

@@ -10,6 +10,7 @@ import {
   formatMoney,
   generateDonationReference,
   resolvePaystackCharge,
+  type DirectTransferDetails,
   type DonationCurrency,
   type PaymentMethod,
 } from '@/lib/donations';
@@ -35,7 +36,12 @@ function splitName(fullName: string): { firstName: string; lastName: string } {
   };
 }
 
-export default function DonationForm() {
+export default function DonationForm({
+  directTransfer,
+}: {
+  directTransfer?: DirectTransferDetails | null;
+}) {
+  const transfer = directTransfer ?? DIRECT_TRANSFER;
   const nameId = useId();
   const emailId = useId();
   const customId = useId();
@@ -467,27 +473,29 @@ export default function DonationForm() {
         )}
       </button>
 
-      {DIRECT_TRANSFER && (
+      {transfer && (
         <div className="border-t-2 border-black pt-6 space-y-2 text-sm text-on-surface-variant">
           <p className="font-display font-bold uppercase tracking-wider text-xs text-[#120d0b]">
             Prefer direct M-Pesa or bank transfer?
           </p>
-          {DIRECT_TRANSFER.mpesaPaybill && (
+          {transfer.mpesaPaybill && (
             <p>
-              <strong>M-Pesa Paybill:</strong> {DIRECT_TRANSFER.mpesaPaybill}
-              {DIRECT_TRANSFER.mpesaAccount && ` · Account: ${DIRECT_TRANSFER.mpesaAccount}`}
+              <strong>M-Pesa Paybill:</strong> {transfer.mpesaPaybill}
+              {transfer.mpesaAccount && ` · Account: ${transfer.mpesaAccount}`}
             </p>
           )}
-          {DIRECT_TRANSFER.mpesaTill && (
+          {transfer.mpesaTill && (
             <p>
-              <strong>M-Pesa Till:</strong> {DIRECT_TRANSFER.mpesaTill}
+              <strong>M-Pesa Till:</strong> {transfer.mpesaTill}
             </p>
           )}
-          {DIRECT_TRANSFER.bankName && DIRECT_TRANSFER.bankAccountNumber && (
+          {transfer.bankName && transfer.bankAccountNumber && (
             <p>
-              <strong>Bank:</strong> {DIRECT_TRANSFER.bankName} · {DIRECT_TRANSFER.bankAccountName}{' '}
-              · Acc {DIRECT_TRANSFER.bankAccountNumber}
-              {DIRECT_TRANSFER.swiftCode && ` · SWIFT ${DIRECT_TRANSFER.swiftCode}`}
+              <strong>Bank:</strong> {transfer.bankName}
+              {transfer.bankAccountName && ` · ${transfer.bankAccountName}`} · Acc{' '}
+              {transfer.bankAccountNumber}
+              {transfer.bankBranch && ` · ${transfer.bankBranch}`}
+              {transfer.swiftCode && ` · SWIFT ${transfer.swiftCode}`}
             </p>
           )}
         </div>

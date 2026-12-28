@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { IMG, imageSrc } from '@/lib/images';
+import { getTeamMembers } from '@/lib/sanity';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -67,7 +68,28 @@ function People({ items }: { items: Member[] }) {
   );
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const cmsTeam = await getTeamMembers();
+  const toMember = (m: (typeof cmsTeam)[number]): Member => ({
+    name: m.name,
+    role: m.role,
+    img: m.photoUrl,
+    imagePosition: m.imagePosition,
+  });
+  const leadership =
+    cmsTeam.length > 0
+      ? cmsTeam.filter((m) => m.group === 'leadership').map(toMember)
+      : LEADERSHIP;
+  const instructors =
+    cmsTeam.length > 0
+      ? cmsTeam.filter((m) => m.group === 'training').map(toMember)
+      : INSTRUCTORS;
+  const officeTeam =
+    cmsTeam.length > 0
+      ? cmsTeam.filter((m) => m.group === 'office').map(toMember)
+      : OFFICE_TEAM;
+  const director = leadership[0] ?? LEADERSHIP[0];
+
   return (
     <main>
       {/* Hero */}
@@ -211,10 +233,10 @@ export default function AboutPage() {
         <div className="bv-wrap py-16 md:py-28 grid lg:grid-cols-[0.4fr_0.6fr] gap-12 lg:gap-20 items-start">
           <div className="bv-reveal">
             <div className="relative aspect-[4/5] bv-border-3 overflow-hidden" style={{ boxShadow: '12px 12px 0 0 #9a1e14' }}>
-              <Image src={imageSrc(LEADERSHIP[0].img, 600)} alt={`Portrait of ${LEADERSHIP[0].name}`} fill sizes="(max-width:1024px) 100vw, 400px" className="object-cover" />
+              <Image src={imageSrc(director.img, 600)} alt={`Portrait of ${director.name}`} fill sizes="(max-width:1024px) 100vw, 400px" className="object-cover" />
             </div>
             <p className="font-display text-label-md uppercase tracking-widest text-[#fa7f2a] mt-5">Executive Director</p>
-            <h3 className="font-display font-bold text-headline-sm text-white">{LEADERSHIP[0].name}</h3>
+            <h3 className="font-display font-bold text-headline-sm text-white">{director.name}</h3>
           </div>
           <div className="bv-reveal space-y-7">
             <h2 className="font-display font-extrabold text-[clamp(2rem,4.4vw,3.4rem)] leading-[1.02] tracking-[-0.03em] text-white">
@@ -246,13 +268,21 @@ export default function AboutPage() {
         </div>
 
         <p className="font-display text-label-md uppercase tracking-widest text-on-surface-variant mb-8">Core leadership</p>
-        <People items={LEADERSHIP} />
+        <People items={leadership} />
 
-        <p className="font-display text-label-md uppercase tracking-widest text-on-surface-variant mt-16 mb-8 pt-12 border-t-2 border-black">Training team</p>
-        <People items={INSTRUCTORS} />
+        {instructors.length > 0 && (
+          <>
+            <p className="font-display text-label-md uppercase tracking-widest text-on-surface-variant mt-16 mb-8 pt-12 border-t-2 border-black">Training team</p>
+            <People items={instructors} />
+          </>
+        )}
 
-        <p className="font-display text-label-md uppercase tracking-widest text-on-surface-variant mt-16 mb-8 pt-12 border-t-2 border-black">Office team</p>
-        <People items={OFFICE_TEAM} />
+        {officeTeam.length > 0 && (
+          <>
+            <p className="font-display text-label-md uppercase tracking-widest text-on-surface-variant mt-16 mb-8 pt-12 border-t-2 border-black">Office team</p>
+            <People items={officeTeam} />
+          </>
+        )}
       </section>
     </main>
   );

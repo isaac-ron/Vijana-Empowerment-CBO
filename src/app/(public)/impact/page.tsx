@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { Metadata } from 'next';
 import { IMG, imageSrc } from '@/lib/images';
+import { getGraduateStories } from '@/lib/sanity';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -36,7 +37,20 @@ const HUBS = [
   { t: 'Partner workplaces', b: 'Garages, salons, fashion houses, and digital labs across Bomet host our internships.' },
 ];
 
-export default function ImpactPage() {
+export default async function ImpactPage() {
+  const cmsStories = await getGraduateStories();
+  const stories =
+    cmsStories.length > 0
+      ? cmsStories.map((s) => ({
+          name: s.name,
+          title: s.title,
+          tag: s.tag,
+          quote: s.quote,
+          img: s.photoUrl,
+          alt: s.photoAlt,
+        }))
+      : STORIES;
+
   return (
     <main>
       {/* Hero */}
@@ -94,7 +108,7 @@ export default function ImpactPage() {
             </p>
           </div>
           <div className="grid md:grid-cols-2 gap-10 md:gap-12">
-            {STORIES.map((s, i) => (
+            {stories.map((s, i) => (
               <article key={s.name} className={'bv-reveal flex flex-col ' + (i % 2 ? 'md:mt-16' : '')}>
                 <div className="relative aspect-[4/3] bv-border-3 overflow-hidden" style={{ boxShadow: '12px 12px 0 0 #9a1e14' }}>
                   <Image src={imageSrc(s.img, 900)} alt={s.alt} fill sizes="(max-width:768px) 100vw, 560px" className="object-cover" />

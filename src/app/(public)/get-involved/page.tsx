@@ -3,6 +3,7 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import DonationForm from '@/components/forms/DonationForm';
 import { IMG, imageSrc } from '@/lib/images';
+import { getSiteSettings } from '@/lib/sanity';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -26,7 +27,17 @@ const BUDGET = [
   { t: 'Admin & contingency', v: 'KES 500K', d: 'Operations, audits, and reserves.' },
 ];
 
-export default function GetInvolvedPage() {
+export default async function GetInvolvedPage() {
+  const settings = await getSiteSettings();
+  const directTransfer = settings?.directTransfer?.enabled ? settings.directTransfer : null;
+  const contactEmails =
+    settings?.emails && settings.emails.length > 0
+      ? settings.emails
+      : ['info@vijanaempowerment.org', 'partnerships@vijanaempowerment.org', 'hello@vijanaempowerment.org'];
+  const contactPhone = settings?.phone || '+254 741 441 486';
+  const contactAddress =
+    settings?.hubLocation || 'Chepilat, Sotik Sub-County, Bomet County, Kenya.';
+
   return (
     <main>
       {/* Hero */}
@@ -124,7 +135,7 @@ export default function GetInvolvedPage() {
                 <p className="text-label-sm text-on-surface-variant">Secured by Paystack · M-Pesa, Cards &amp; Apple Pay</p>
               </div>
             </div>
-            <DonationForm />
+            <DonationForm directTransfer={directTransfer} />
           </div>
 
           <div id="partnership" className="space-y-10 lg:pl-12 lg:border-l-2 lg:border-black scroll-mt-24">
@@ -137,9 +148,9 @@ export default function GetInvolvedPage() {
             </div>
             <div id="apply" className="space-y-6 scroll-mt-24">
               {[
-                { icon: 'mail', t: 'Email coordination', lines: ['info@vijanaempowerment.org', 'partnerships@vijanaempowerment.org', 'hello@vijanaempowerment.org'] },
-                { icon: 'call', t: 'Direct line', lines: ['+254 741 441 486'] },
-                { icon: 'location_on', t: 'Visit our hub', lines: ['Chepilat, Sotik Sub-County, Bomet County, Kenya.'] },
+                { icon: 'mail', t: 'Email coordination', lines: contactEmails },
+                { icon: 'call', t: 'Direct line', lines: [contactPhone] },
+                { icon: 'location_on', t: 'Visit our hub', lines: [contactAddress] },
               ].map((c) => (
                 <div key={c.t} className="flex gap-5 items-start">
                   <span className="material-symbols-outlined text-3xl text-[#9a1e14] mt-1">{c.icon}</span>

@@ -3,6 +3,13 @@ const BASE = 'https://images.unsplash.com/photo-';
 
 export function imageSrc(id: string, w = 1200, q = 80): string {
   if (id.startsWith('/')) return id;
+  if (id.startsWith('https://') || id.startsWith('http://')) {
+    if (id.includes('cdn.sanity.io/images/')) {
+      const sep = id.includes('?') ? '&' : '?';
+      return `${id}${sep}w=${w}&q=${q}&auto=format&fit=max`;
+    }
+    return id;
+  }
   return `${BASE}${id}?auto=format&fit=crop&w=${w}&q=${q}`;
 }
 
