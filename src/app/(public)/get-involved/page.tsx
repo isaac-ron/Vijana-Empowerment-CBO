@@ -8,7 +8,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata: Metadata = pageMetadata({
   title: 'Get Involved',
   description:
-    'Donate, sponsor a youth, partner with us, or volunteer your skills. Help fund vocational training, mentorship, and entrepreneurship support in Sotik Sub-County.',
+    'Donate, sponsor a youth, partner with us, or volunteer your skills. Help fund vocational training, mentorship, and entrepreneurship support in Chepilat, Sotik Sub-County.',
   path: '/get-involved/',
 });
 
@@ -121,7 +121,7 @@ export default function GetInvolvedPage() {
               <span className="material-symbols-outlined text-3xl text-[#9a1e14]">security</span>
               <div>
                 <h3 className="font-display font-bold text-headline-sm text-[#120d0b]">Secure donation</h3>
-                <p className="text-label-sm text-on-surface-variant">Processed by trusted M-Pesa and card partners</p>
+                <p className="text-label-sm text-on-surface-variant">Secured by Paystack · M-Pesa, Cards &amp; Apple Pay</p>
               </div>
             </div>
             <DonationForm />
@@ -137,9 +137,9 @@ export default function GetInvolvedPage() {
             </div>
             <div id="apply" className="space-y-6 scroll-mt-24">
               {[
-                { icon: 'mail', t: 'Email coordination', lines: ['hello@vijanaempowerment.org', 'partnerships@vijanaempowerment.org', 'info@vijanaempowerment.org'] },
-                { icon: 'call', t: 'Direct line', lines: ['+254 700 000 000'] },
-                { icon: 'location_on', t: 'Visit our hub', lines: ['Sotik Town Center, Sotik Sub-County, Bomet County, Kenya.'] },
+                { icon: 'mail', t: 'Email coordination', lines: ['info@vijanaempowerment.org', 'partnerships@vijanaempowerment.org', 'hello@vijanaempowerment.org'] },
+                { icon: 'call', t: 'Direct line', lines: ['+254 741 441 486'] },
+                { icon: 'location_on', t: 'Visit our hub', lines: ['Chepilat, Sotik Sub-County, Bomet County, Kenya.'] },
               ].map((c) => (
                 <div key={c.t} className="flex gap-5 items-start">
                   <span className="material-symbols-outlined text-3xl text-[#9a1e14] mt-1">{c.icon}</span>

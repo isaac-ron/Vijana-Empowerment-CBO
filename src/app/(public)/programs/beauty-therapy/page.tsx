@@ -42,11 +42,12 @@ export default function BeautyTherapyPage() {
         ]}
       />
       <ProgramEnrollmentForm
+        programName="Glow with Vijana"
         formTitle="Glow with Vijana enrollment"
         sectionHeading="Ready to make people glow?"
         sectionLead="Apply for the next intake. Subsidized slots are reserved for school leavers, women, teenage mothers, orphans, and persons with disabilities."
         steps={[
-          { title: 'Submit application', body: 'Complete the inquiry form or visit our Sotik hub with your National ID.' },
+          { title: 'Submit application', body: 'Complete the inquiry form or visit our Chepilat hub with your National ID.' },
           { title: 'Short interview', body: 'A quick chat about your goals. No prior experience needed, just willingness to learn.' },
           { title: 'Begin training', body: 'Start practising on real clients alongside certified beauty therapists.' },
         ]}

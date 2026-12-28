@@ -42,11 +42,12 @@ export default function VijanaWheelsPage() {
         ]}
       />
       <ProgramEnrollmentForm
+        programName="Vijana Wheels"
         formTitle="Vijana Wheels enrollment"
         sectionHeading="Ready to get moving?"
         sectionLead="Apply for the next intake. Subsidized slots are reserved for school leavers, women, teenage mothers, orphans, and persons with disabilities."
         steps={[
-          { title: 'Submit application', body: 'Complete the inquiry form or visit our Sotik hub with your National ID.' },
+          { title: 'Submit application', body: 'Complete the inquiry form or visit our Chepilat hub with your National ID.' },
           { title: 'Readiness check', body: 'A short interview about your goals. No prior driving experience needed.' },
           { title: 'Begin training', body: 'Start behind the wheel and under the hood with certified instructors.' },
         ]}

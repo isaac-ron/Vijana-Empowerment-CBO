@@ -92,7 +92,7 @@ export default function Footer() {
 
         <div className="mt-14 pt-6 border-t border-white/12 flex flex-col sm:flex-row justify-between gap-3 text-[#fdf3e8]/50 text-sm">
           <span>© {new Date().getFullYear()} Vijana Empowerment Initiative · Registered CBO</span>
-          <span>Sotik Sub-County · Bomet County · Kenya</span>
+          <span>Chepilat · Sotik Sub-County · Bomet County · Kenya</span>
         </div>
       </div>
     </footer>

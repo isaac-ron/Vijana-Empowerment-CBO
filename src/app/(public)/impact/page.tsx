@@ -31,7 +31,7 @@ const STORIES = [
 ];
 
 const HUBS = [
-  { t: 'Sotik Town Center', b: 'Main training hub and program coordination office.' },
+  { t: 'Chepilat Hub', b: 'Main training hub and program coordination office in Sotik Sub-County.' },
   { t: 'Local community halls', b: 'Satellite venues bring training closer to learners in surrounding wards.' },
   { t: 'Partner workplaces', b: 'Garages, salons, fashion houses, and digital labs across Bomet host our internships.' },
 ];
@@ -61,7 +61,7 @@ export default function ImpactPage() {
       {/* Marquee */}
       <div className="bv-ticker bg-[#9a1e14] text-[#fdf3e8]" aria-hidden>
         <div className="bv-ticker-track left">
-          {['500+ trained', '80% placement', '+50% income', '15 communities', '4 trades', 'Sotik · Bomet', '500+ trained', '80% placement', '+50% income', '15 communities', '4 trades', 'Sotik · Bomet'].map((t, i) => (
+          {['500+ trained', '80% placement', '+50% income', '15 communities', '4 trades', 'Chepilat · Bomet', '500+ trained', '80% placement', '+50% income', '15 communities', '4 trades', 'Chepilat · Bomet'].map((t, i) => (
             <span key={i}>{t}<span className="sq bg-black" /></span>
           ))}
         </div>

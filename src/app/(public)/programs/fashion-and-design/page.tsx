@@ -42,11 +42,12 @@ export default function FashionForgePage() {
         ]}
       />
       <ProgramEnrollmentForm
+        programName="Vijana Fashion Forge"
         formTitle="Vijana Fashion Forge enrollment"
         sectionHeading="Ready to shape the future?"
         sectionLead="Apply for our next intake. Limited subsidized slots reserved for school leavers, women, teenage mothers, orphans, and persons with disabilities."
         steps={[
-          { title: 'Submit application', body: 'Complete the inquiry form or visit our Sotik hub with your National ID and a work sample (optional).' },
+          { title: 'Submit application', body: 'Complete the inquiry form or visit our Chepilat hub with your National ID and a work sample (optional).' },
           { title: 'Portfolio review', body: 'Bring or describe a garment, sketch, or craft you have made. No prior experience required.' },
           { title: 'Begin training', body: 'Start sewing, drafting, and designing alongside experienced tailors and mentors.' },
         ]}

@@ -38,15 +38,16 @@ export default function DigitalHubPage() {
         galleryAlt="A trainee practising computer skills at a desktop"
         pathways={[
           { icon: 'work_history', title: 'Client-ready portfolio', body: 'Every graduate leaves with live projects and a profile ready for freelance platforms.' },
-          { icon: 'rocket_launch', title: 'Gig economy onramp', body: 'Coaching on bidding, pricing, and managing remote clients from Sotik.' },
+          { icon: 'rocket_launch', title: 'Gig economy onramp', body: 'Coaching on bidding, pricing, and managing remote clients from Chepilat.' },
         ]}
       />
       <ProgramEnrollmentForm
+        programName="Vijana Digital Hub"
         formTitle="Vijana Digital Hub enrollment"
         sectionHeading="Ready to go remote?"
         sectionLead="Apply for the next intake. Subsidized slots are reserved for school leavers, women, teenage mothers, orphans, and persons with disabilities. Evening cohorts available."
         steps={[
-          { title: 'Submit application', body: 'Complete the inquiry form or visit our Sotik hub with your National ID.' },
+          { title: 'Submit application', body: 'Complete the inquiry form or visit our Chepilat hub with your National ID.' },
           { title: 'Quick assessment', body: 'A short readiness check. No prior computer experience required.' },
           { title: 'Begin training', body: 'Start on real machines alongside working developers and marketers.' },
         ]}

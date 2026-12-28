@@ -12,9 +12,10 @@ export const SITE = {
   name: 'Vijana Empowerment Initiative',
   url: 'https://www.vijanaempowerment.org',
   description:
-    'A community-based organization in Sotik Sub-County, Bomet County, providing vocational training, mentorship, and entrepreneurship support to vulnerable youth.',
+    'A community-based organization in Chepilat, Sotik Sub-County, Bomet County, providing vocational training, mentorship, and entrepreneurship support to vulnerable youth.',
   locale: 'en_US',
-  email: 'hello@vijanaempowerment.org',
+  email: 'info@vijanaempowerment.org',
+  telephone: '+254 741 441 486',
 } as const;
 
 /** Build a social-share image URL from a local path or Unsplash photo id. */
@@ -79,6 +80,7 @@ export const organizationJsonLd = {
   image: DEFAULT_OG_IMAGE,
   description: SITE.description,
   email: SITE.email,
+  telephone: SITE.telephone,
   foundingLocation: 'Chepilat, Bomet County, Kenya',
   areaServed: {
     '@type': 'AdministrativeArea',

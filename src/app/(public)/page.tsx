@@ -57,7 +57,7 @@ const BACK = [
   { rc: '05', mk: '#fa7f2a', nm: 'School leavers, low-income homes', ct: 'no prior schooling' },
 ];
 
-const TICK1 = ['500+ trained', '80% placement goal', '4 trades', 'Sotik · Bomet County', '50–100 per cohort', 'job creators, not job seekers'];
+const TICK1 = ['500+ trained', '80% placement goal', '4 trades', 'Chepilat · Bomet County', '50–100 per cohort', 'job creators, not job seekers'];
 const TICK2 = ['Fashion', 'Beauty', 'Mechanics', 'Digital', 'Mentorship', 'First job', 'Own business'];
 
 export default function HomePage() {
@@ -68,7 +68,7 @@ export default function HomePage() {
         <div className="bv-wrap pt-7 pb-5 md:pt-10 md:pb-8">
           <p className="bv-fade flex items-center justify-center gap-3.5 mb-1 font-display font-bold text-[0.8rem] tracking-[0.16em] uppercase text-[#9a1e14]">
             <span className="h-0.5 w-11 bg-black" />
-            Vijana Empowerment · Sotik, Kenya
+            Vijana Empowerment · Chepilat, Kenya
             <span className="h-0.5 w-11 bg-black" />
           </p>
 
@@ -91,7 +91,7 @@ export default function HomePage() {
 
           <div className="grid md:grid-cols-[1.1fr_1fr] gap-8 md:gap-16 items-end mt-14 md:mt-11">
             <p className="bv-fade font-display font-bold text-[clamp(1.5rem,2.7vw,2.15rem)] leading-[1.1] tracking-[-0.03em] max-w-[18ch]">
-              We train young people in Sotik to earn a living from a real trade, then back them
+              We train young people in Chepilat to earn a living from a real trade, then back them
               through the first job or first business.
             </p>
             <div>
@@ -230,57 +230,6 @@ export default function HomePage() {
             ))}
           </div>
         </div>
-      </section>
-
-      {/* ===== STORIES ===== */}
-      <section className="bv-wrap py-16 md:py-28 grid md:grid-cols-[0.7fr_1.3fr] gap-10 md:gap-16">
-        <div className="bv-reveal">
-          <span className="bv-kicker">Blog &amp; updates</span>
-          <h2 className="font-display font-extrabold text-[1.6rem] tracking-[-0.03em] mt-2 mb-1 text-[#120d0b]">
-            From the field
-          </h2>
-          <ul className="mt-6">
-            {[
-              { t: 'April 2026', c: 'Cohort news', h: 'Our Sotik tailoring cohort lands its first wholesale order' },
-              { t: 'March 2026', c: 'Programs', h: 'Digital Hub opens an evening class for young mothers' },
-              { t: 'Feb 2026', c: 'Field notes', h: "Why Bomet's youth are choosing trades over the city" },
-              { t: 'Jan 2026', c: 'Partnerships', h: 'UK partner renews a three-year mentorship pledge' },
-            ].map((n) => (
-              <li key={n.h} className="py-4 border-t-2 border-black">
-                <time className="font-display text-[0.72rem] font-bold tracking-[0.06em] uppercase text-on-surface-variant">
-                  {n.t} · <span className="text-[#9a1e14]">{n.c}</span>
-                </time>
-                <a href="#" className="block font-display font-semibold text-[1.05rem] mt-1.5 leading-[1.25] hover:text-[#9a1e14] transition-colors">
-                  {n.h}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a href="#" className="inline-flex items-center gap-1.5 mt-6 font-display font-bold text-[0.82rem] tracking-[0.04em] uppercase text-[#9a1e14] hover:gap-2.5 transition-all">
-            Read the blog <span aria-hidden>→</span>
-          </a>
-        </div>
-        <article className="bv-reveal">
-          <div className="relative aspect-video bv-border-3 bv-shadow-red overflow-hidden">
-            <span className="absolute top-0 left-0 z-10 bg-[#fa7f2a] text-[#120d0b] font-display font-bold text-[0.72rem] tracking-[0.06em] uppercase px-3.5 py-2">
-              Latest post
-            </span>
-            <Image src={imageSrc(IMG.computerTraining, 1200)} alt="A trainee practising computer skills at a desktop" fill sizes="(max-width:768px) 100vw, 800px" className="object-cover" />
-          </div>
-          <h3 className="font-display font-extrabold text-[clamp(1.8rem,3.4vw,2.7rem)] leading-none tracking-[-0.03em] mt-6 max-w-[18ch] text-[#120d0b]">
-            From the back of a classroom to running her own data desk
-          </h3>
-          <p className="mt-3.5 text-on-surface-variant">
-            A Digital Hub graduate now subcontracts data work to three of her classmates.
-          </p>
-          <div className="flex gap-2 flex-wrap mt-4">
-            {['Digital Hub', 'Placement', 'Sotik'].map((tag) => (
-              <span key={tag} className="font-display text-[0.72rem] font-bold tracking-[0.04em] uppercase border-[1.5px] border-black px-3 py-1.5 text-[#120d0b]">
-                {tag}
-              </span>
-            ))}
-          </div>
-        </article>
       </section>
 
       {/* ===== CTA ===== */}

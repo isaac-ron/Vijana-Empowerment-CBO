@@ -1,0 +1,11 @@
+name = "vijana-empowerment-cbo"
+pages_build_output_dir = "out"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "vijana-db"
+# Create with: npx wrangler d1 create vijana-db
+# Then paste the returned database_id below (and bind DB in Cloudflare Pages Dashboard).
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
