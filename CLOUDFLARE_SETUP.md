@@ -42,10 +42,12 @@ Your domain registration and email mailboxes (`info@`, `hello@`, `partnerships@`
    ```
 
 2. **Connect GitHub repository to Cloudflare Pages:**
+   - In Cloudflare Dashboard -> **Workers & Pages** -> **Create**, click the **Pages** tab (or *"Looking to deploy Pages? Get started"*) — **not** the default **Workers** tab (Workers runs `npx wrangler deploy`, which is not needed here).
+   - Choose **Import an existing Git repository** -> pick `Vijana-Empowerment-CBO`.
    - Framework preset: **Next.js (Static HTML Export)**
    - Build command: `npm run build`
    - Build output directory: `out`
-   - Node version: auto-read from `.nvmrc` (`20`)
+   - Node version: auto-read from `.nvmrc` (`22`)
 
 3. **Bind D1 & Secrets in Cloudflare Pages Dashboard** (*Settings -> Bindings / Variables and Secrets*):
    - **D1 Database Binding:** Variable name `DB` -> select `vijana-db`
